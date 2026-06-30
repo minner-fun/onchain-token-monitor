@@ -1,0 +1,11 @@
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+node_modules/
+web/dist/
+
+_scratch/

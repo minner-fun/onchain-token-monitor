@@ -1,0 +1,26 @@
+# collector (ingest) + api (read) + web (dashboard). Shared SQLite under ./data.
+# Local:  docker compose up --build -d   → dashboard at http://localhost:8080
+services:
+  api:
+    image: ${REGISTRY:-ghcr.io/minner-fun}/onchain-token-monitor-api:${TAG:-latest}
+    build: { context: ., dockerfile: Dockerfile.api }
+    env_file: .env
+    environment: [ "MONITOR_DB=/data/monitor.db" ]
+    volumes: [ "./data:/data" ]
+    restart: unless-stopped
+
+  collector:
+    image: ${REGISTRY:-ghcr.io/minner-fun}/onchain-token-monitor-api:${TAG:-latest}
+    command: python -m tokmon.collector.run_collector
+    env_file: .env
+    environment: [ "MONITOR_DB=/data/monitor.db" ]
+    volumes: [ "./data:/data" ]
+    depends_on: [ api ]
+    restart: unless-stopped
+
+  web:
+    image: ${REGISTRY:-ghcr.io/minner-fun}/onchain-token-monitor-web:${TAG:-latest}
+    build: { context: ., dockerfile: Dockerfile.web }
+    ports: [ "8080:80" ]
+    depends_on: [ api ]
+    restart: unless-stopped

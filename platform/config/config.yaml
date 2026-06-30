@@ -1,0 +1,42 @@
+# Example monitoring config. Replace placeholders with your token + wallet addresses.
+# role: bunker (locked/treasury) | operator (market-maker) | wash | cex_depositor | holder | spine
+asset:
+  id: TOKEN
+  chain: solana
+  mint: So11111111111111111111111111111111111111112   # <-- your token mint (this is a placeholder)
+  total_supply: 1000000000
+  price_source: dexscreener        # dexscreener | jupiter
+  real_float_pct: 1.5              # estimated genuinely-active float, for the supply bar
+
+collector:
+  intervals:                       # seconds
+    price: 60
+    balance: 600
+    flow: 300
+    transfer: 60
+    holders: 1800
+
+flow:
+  windows: [1, 6, 24]              # hours
+  signal_window: 1
+  heavy_sell_usd: 20000
+  wash_threshold: 0.10
+  min_amount: 5000               # ignore transfers smaller than this (token units)
+
+# Centralized-exchange owner addresses, to classify outflows as "deposit to exchange".
+cex_addresses:
+  - { addr: "REPLACE_WITH_CEX_OWNER_ADDRESS", label: "CEX-1" }
+
+# Known DEX pool vaults (token-account side), to label/exclude from top-holder discovery.
+pools:
+  - { addr: "REPLACE_WITH_POOL_VAULT_ADDRESS", label: "Pool 1" }
+
+# The watchlist that drives classification + alerts.
+watchlist:
+  - { addr: "REPLACE_LOCKED_TREASURY",  role: bunker,        tier: P0, label: "Bunker A (locked treasury)" }
+  - { addr: "REPLACE_PARKED_RESERVE",   role: bunker,        tier: P0, label: "Bunker B (parked reserve)" }
+  - { addr: "REPLACE_MARKET_MAKER_1",   role: operator,      tier: P1, label: "Operator A (markup)" }
+  - { addr: "REPLACE_MARKET_MAKER_2",   role: operator,      tier: P1, label: "Operator B" }
+  - { addr: "REPLACE_WASH_WALLET",      role: wash,          tier: P2, label: "Wash cluster (sample)" }
+  - { addr: "REPLACE_CEX_DEPOSITOR",    role: cex_depositor, tier: P2, label: "CEX deposit wallet" }
+  - { addr: "REPLACE_HOLDER_SAMPLE",    role: holder,        tier: P3, label: "Holder (sample)" }
