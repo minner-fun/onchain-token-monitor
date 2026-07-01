@@ -1,4 +1,4 @@
-# Solana On-Chain Monitor
+# On-Chain Token Monitor
 
 > An on-chain forensic + monitoring system for Solana tokens: maps supply and fund flows, classifies key wallets (treasury / market-maker / wash / CEX-deposit / holders), and runs a 24/7 collector that streams metrics to a dashboard and pushes alerts to Telegram.
 
@@ -9,19 +9,22 @@ This project does it as a system. It reconstructs a token's supply structure fro
 
 It is built to be **reusable across tokens** — point it at a new mint, label the wallets, and it monitors.
 
+> **A forensic report's value isn't how many conclusions it dares to draw — it's how honest it is.**
+> I grade every finding — `✅ on-chain verified` / `🔶 inferred` / `⛔ unknowable` — and a black box (like the inside of a CEX) is labeled a black box, never guessed. **A report that flags its own blind spots is worth more than one that pretends to know everything.** That's my baseline for monitoring and analysis too: state as fact only what's provable, and be clear about what isn't.
+
 ## Services — work with me
 I use this system to deliver two things. (Custom development is also available once we've worked together.)
 
-### 1. Token Forensic Report
-You give me a token; I deliver a report on **who actually controls it**.
-- **You get:** supply map (locked vs real float), wallet role map (treasury / market-maker / wash / CEX-deposit / holders), wash-trade share, smart-money-vs-retail breakdown, and a watchlist of the wallets that decide the token's risk.
+### 1. Token Forensic Report — *for people about to buy or vet a token who can't see who really controls it*
+You give me a token; I deliver a report on **who actually controls it**: supply structure (locked vs real float), wallet role map (treasury / market-maker / wash / CEX-deposit / holders), wash-trade share, smart-money-vs-retail breakdown, and a watchlist of the wallets that decide the token's risk. **Every finding is evidence-graded, and blind spots are labeled honestly.**
 - **For:** traders/funds doing due diligence before buying, projects vetting a partner or competitor, researchers.
 - **Sample:** see [`docs/CASE_STUDY.md`](docs/CASE_STUDY.md) — a real (anonymized) report produced with this system.
 
-### 2. Managed Monitoring
-I deploy and run this monitoring system for your token, treasury, LP, or target wallets.
-- **You get:** a live dashboard + Telegram alerts on the events that matter (a locked-treasury wallet moving, heavy distribution, a new large holder, CEX-deposit spikes) — set up, tuned, and maintained.
+### 2. Managed Monitoring — *for people who want a token / treasury / wallet watched 24/7*
+I deploy, run, tune, and maintain this monitoring system for you: a **live dashboard + Telegram alerts** that fire only on what matters (a locked-treasury wallet moving, heavy distribution, a new large holder, CEX-deposit spikes).
 - **For:** projects watching their own token/treasury, traders watching specific tokens or whales.
+
+*Also available: on-chain / exchange monitoring, data pipelines, and market-making / risk infrastructure.*
 
 > **Want a report on a specific token, or monitoring set up for yours?** Scope-based pricing — see [Contact](#contact).
 
