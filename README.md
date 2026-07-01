@@ -77,15 +77,24 @@ flowchart TD
 The collector and dashboard read the **same data** — alerts are the *push* side, the dashboard is the *pull* side of one pipeline.
 
 ## Screenshots / Demo
-> Add real images here.
 
-- `docs/screenshots/dashboard.png` — cockpit (market overview, classified wallets, holders, event feed)
-- `docs/screenshots/address-detail.png` — single-wallet detail (balance curve, net flow, counterparties)
-- `docs/screenshots/telegram-alert.png` — a Telegram alert
+**Dashboard — market overview & classified wallets**
+
+![Dashboard overview](docs/screenshots/dashboard-1.png)
+
+**Dashboard — holder concentration & event feed**
+
+![Dashboard holders and events](docs/screenshots/dashboard-2.png)
+
+**Address detail — balance curve, net flow, counterparties**
+
+![Address detail](docs/screenshots/address-detail.png)
+
+*Telegram alert screenshot coming soon.*
 
 ## Quick Start
 ```bash
-git clone <repo-url> && cd onchain-token-monitor/platform
+git clone https://github.com/minner-fun/onchain-token-monitor.git && cd onchain-token-monitor/platform
 cp .env.example .env          # fill RPC keys (+ optional Telegram)
 pip install -r requirements.txt
 
@@ -162,6 +171,6 @@ If your Web3 workflow is still manual, I can help turn it into an automated tool
 
 ## Contact
 Interested in a similar on-chain automation tool, or a forensic analysis of a specific token?
-- Portfolio: <service-site>
-- X: <x-link>
-- Email: <email>
+- Portfolio: https://minner.fun
+- X: https://x.com/Minner_Qi
+- Email: minner.fun@gmail.com
