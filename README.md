@@ -86,11 +86,13 @@ The collector and dashboard read the **same data** — alerts are the *push* sid
 
 ![Dashboard holders and events](docs/screenshots/dashboard-2.png)
 
-**Address detail — balance curve, net flow, counterparties**
+**Address detail — balance curve, rolling net flow, counterparties**
 
-![Address detail](docs/screenshots/address-detail.png)
+![Address detail](docs/screenshots/address-detail-1.png)
 
-*Telegram alert screenshot coming soon.*
+**Telegram alerts — graded by severity (critical / warn / info)**
+
+![Telegram alerts](docs/screenshots/tg-alert.png)
 
 ## Quick Start
 ```bash

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DEMO_OVERVIEW, DEMO_ADDRS, DEMO_EVENTS, DEMO_HOLDERS } from './demo.js'
+import { DEMO_OVERVIEW, DEMO_ADDRS, DEMO_EVENTS, DEMO_HOLDERS, demoDetail } from './demo.js'
 
 const BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
 
@@ -25,4 +25,5 @@ export function useMonitor() {
   return s
 }
 
-export const fetchDetail = (addr) => getJson('/api/address/' + addr)
+// Fall back to anonymized demo detail when the API is unreachable.
+export const fetchDetail = (addr) => getJson('/api/address/' + addr).catch(() => demoDetail(addr))

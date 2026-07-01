@@ -46,3 +46,143 @@ export const DEMO_EVENTS = [
 ]
 
 function short(a) { return a ? a.slice(0, 6) + '…' + a.slice(-4) : '' }
+
+// ---- Demo address-detail (fallback for the detail view when the API is down) ----
+const PX = 0.66 // demo price
+const uShort = (n) => {
+  const a = Math.abs(n)
+  if (a >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B'
+  if (a >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M'
+  if (a >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K'
+  return '$' + Math.round(n)
+}
+// deterministic curve (no Math.random — keeps demo stable)
+function curve(base, n, amp, trend, seed) {
+  const out = []
+  for (let i = 0; i < n; i++) {
+    const v = base + trend * i + amp * Math.sin(i * 0.7 + seed) * Math.cos(i * 0.31 + seed)
+    out.push({ ts: 0, balance: Math.max(0, Math.round(v)) })
+  }
+  return out
+}
+
+export function demoDetail(addr) {
+  const row = DEMO_ADDRS.find((r) => r.addr === addr) || {}
+  const role = row.role || 'holder'
+  const base = { addr, role, tier: row.tier || '', label: row.label || short(addr) }
+
+  if (role === 'operator') {
+    return {
+      ...base,
+      balance: 420000, balance_usd: uShort(420000 * PX),
+      delta_7d: -180000, delta_30d: 640000,
+      balance_curve: curve(320000, 40, 42000, 2600, 2),
+      has_windows: true,
+      windows: [
+        { window: '1h', bought_usd: 2800, sold_usd: 20500, net_usd: -17700, verdict: 'net sell' },
+        { window: '6h', bought_usd: 58000, sold_usd: 63400, net_usd: -5400, verdict: 'net sell' },
+        { window: '24h', bought_usd: 214000, sold_usd: 140000, net_usd: 74000, verdict: 'net buy' },
+      ],
+      inflow: [
+        { counterparty: 'CEX-1 omnibus', amount: 512000 },
+        { counterparty: 'Pool 1', amount: 88000 },
+        { counterparty: 'Wash cluster #1', amount: 42000 },
+      ],
+      outflow: [
+        { counterparty: 'Pool 1', amount: 96000 },
+        { counterparty: 'CEX deposit wallet', amount: 61000 },
+        { counterparty: 'Wash cluster #2', amount: 33000 },
+      ],
+      recent_txs: [
+        { ts: 0, dir: 'out', amount: 20500, counterparty: 'Pool 1', tx: '' },
+        { ts: 0, dir: 'in', amount: 31000, counterparty: 'CEX-1 omnibus', tx: '' },
+        { ts: 0, dir: 'out', amount: 18800, counterparty: 'Pool 1', tx: '' },
+        { ts: 0, dir: 'in', amount: 26000, counterparty: 'CEX-1 omnibus', tx: '' },
+        { ts: 0, dir: 'out', amount: 12400, counterparty: 'Wash cluster #2', tx: '' },
+        { ts: 0, dir: 'in', amount: 14200, counterparty: 'CEX-1 omnibus', tx: '' },
+      ],
+    }
+  }
+
+  if (role === 'bunker') {
+    const bal = row.balance || 750000000
+    return {
+      ...base,
+      balance: bal, balance_usd: uShort(bal * PX),
+      delta_7d: 0, delta_30d: 0,
+      balance_curve: curve(bal, 40, 0, 0, 0),
+      has_windows: false, windows: [],
+      inflow: [{ counterparty: 'Deployer (initial allocation)', amount: bal }],
+      outflow: [],
+      recent_txs: [],
+    }
+  }
+
+  if (role === 'wash') {
+    return {
+      ...base,
+      balance: 12800, balance_usd: uShort(12800 * PX),
+      delta_7d: 400, delta_30d: -900,
+      balance_curve: curve(13000, 40, 6000, 0, 5),
+      has_windows: true,
+      windows: [
+        { window: '1h', bought_usd: 42000, sold_usd: 41600, net_usd: 400, verdict: 'wash/neutral' },
+        { window: '6h', bought_usd: 210000, sold_usd: 209000, net_usd: 1000, verdict: 'wash/neutral' },
+        { window: '24h', bought_usd: 680000, sold_usd: 681200, net_usd: -1200, verdict: 'wash/neutral' },
+      ],
+      inflow: [
+        { counterparty: 'Wash cluster #2', amount: 340000 },
+        { counterparty: 'Pool 1', amount: 120000 },
+      ],
+      outflow: [
+        { counterparty: 'Wash cluster #2', amount: 338000 },
+        { counterparty: 'Pool 1', amount: 121000 },
+      ],
+      recent_txs: [
+        { ts: 0, dir: 'in', amount: 8600, counterparty: 'Wash cluster #2', tx: '' },
+        { ts: 0, dir: 'out', amount: 8600, counterparty: 'Wash cluster #2', tx: '' },
+        { ts: 0, dir: 'in', amount: 9100, counterparty: 'Pool 1', tx: '' },
+        { ts: 0, dir: 'out', amount: 9050, counterparty: 'Pool 1', tx: '' },
+      ],
+    }
+  }
+
+  if (role === 'cex_depositor') {
+    return {
+      ...base,
+      balance: 96000, balance_usd: uShort(96000 * PX),
+      delta_7d: -1200000, delta_30d: -4400000,
+      balance_curve: curve(1400000, 40, 60000, -34000, 3),
+      has_windows: false, windows: [],
+      inflow: [
+        { counterparty: 'Operator A (markup)', amount: 3100000 },
+        { counterparty: 'Operator C (distribution)', amount: 1300000 },
+      ],
+      outflow: [
+        { counterparty: 'CEX-1 omnibus', amount: 4400000 },
+      ],
+      recent_txs: [
+        { ts: 0, dir: 'out', amount: 108000, counterparty: 'CEX-1 omnibus', tx: '' },
+        { ts: 0, dir: 'in', amount: 96000, counterparty: 'Operator A (markup)', tx: '' },
+        { ts: 0, dir: 'out', amount: 152000, counterparty: 'CEX-1 omnibus', tx: '' },
+        { ts: 0, dir: 'in', amount: 140000, counterparty: 'Operator C (distribution)', tx: '' },
+      ],
+    }
+  }
+
+  // holder / other
+  const bal = row.balance || 880453
+  return {
+    ...base,
+    balance: bal, balance_usd: uShort(bal * PX),
+    delta_7d: 120000, delta_30d: bal,
+    balance_curve: curve(0, 40, 0, bal / 39, 1),
+    has_windows: false, windows: [],
+    inflow: [{ counterparty: 'Pool 1', amount: bal }],
+    outflow: [],
+    recent_txs: [
+      { ts: 0, dir: 'in', amount: Math.round(bal * 0.6), counterparty: 'Pool 1', tx: '' },
+      { ts: 0, dir: 'in', amount: Math.round(bal * 0.4), counterparty: 'Pool 1', tx: '' },
+    ],
+  }
+}
